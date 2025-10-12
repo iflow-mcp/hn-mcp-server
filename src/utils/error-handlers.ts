@@ -6,7 +6,7 @@
  */
 
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { ZodError } from "zod";
+import type { ZodError } from "zod";
 
 /**
  * Error types for categorization
@@ -91,66 +91,80 @@ export function handleValidationError(error: ZodError): CallToolResult {
  * }
  * ```
  */
-export function handleAPIError(error: unknown, context: string = "API request"): CallToolResult {
-	if (error instanceof Error) {
-		// Check for timeout errors
-		if (error.message.includes("timeout")) {
-			return createErrorResult({
-				type: "network",
-				message: `Request timeout: ${context} took too long to complete`,
-				details: error.message,
-				statusCode: 504,
-			});
-		}
-
-		// Check for rate limit (HTTP 429)
-		if (error.message.includes("429")) {
-			return createErrorResult({
-				type: "rate_limit",
-				message: "Rate limit exceeded: 10,000 requests per hour maximum. Please try again later.",
-				details: error.message,
-				statusCode: 429,
-			});
-		}
-
-		// Check for not found (HTTP 404)
-		if (error.message.includes("404")) {
-			return createErrorResult({
-				type: "not_found",
-				message: `Not found: The requested resource could not be found during ${context}`,
-				details: error.message,
-				statusCode: 404,
-			});
-		}
-
-		// Check for HTTP errors
-		if (error.message.includes("HTTP")) {
-			const statusMatch = error.message.match(/HTTP (\d+)/);
-			const statusCode = statusMatch?.[1] ? Number.parseInt(statusMatch[1], 10) : 500;
-
-			return createErrorResult({
-				type: "api",
-				message: `API error: Failed during ${context} - ${error.message}`,
-				details: error.message,
-				statusCode,
-			});
-		}
-
-		// Generic API error
+export function handleAPIError(error: unknown, context = "API request"): CallToolResult {
+	if (!(error instanceof Error)) {
 		return createErrorResult({
-			type: "api",
-			message: `API error: Failed during ${context} - ${error.message}`,
-			details: error.message,
+			type: "unknown",
+			message: `Unknown error during ${context}`,
+			details: String(error),
 			statusCode: 500,
 		});
 	}
 
-	// Unknown error type
+	return handleErrorInstance(error, context);
+}
+
+/**
+ * Handle Error instance and convert to CallToolResult
+ * Extracted to reduce complexity of handleAPIError
+ */
+function handleErrorInstance(error: Error, context: string): CallToolResult {
+	// Check for timeout errors
+	if (error.message.includes("timeout")) {
+		return createErrorResult({
+			type: "network",
+			message: `Request timeout: ${context} took too long to complete`,
+			details: error.message,
+			statusCode: 504,
+		});
+	}
+
+	// Check for rate limit (HTTP 429)
+	if (error.message.includes("429")) {
+		return createErrorResult({
+			type: "rate_limit",
+			message: "Rate limit exceeded: 10,000 requests per hour maximum. Please try again later.",
+			details: error.message,
+			statusCode: 429,
+		});
+	}
+
+	// Check for not found (HTTP 404)
+	if (error.message.includes("404")) {
+		return createErrorResult({
+			type: "not_found",
+			message: `Not found: The requested resource could not be found during ${context}`,
+			details: error.message,
+			statusCode: 404,
+		});
+	}
+
+	// Check for HTTP errors
+	if (error.message.includes("HTTP")) {
+		return handleHTTPError(error, context);
+	}
+
+	// Generic API error
 	return createErrorResult({
-		type: "unknown",
-		message: `Unknown error during ${context}`,
-		details: String(error),
+		type: "api",
+		message: `API error: Failed during ${context} - ${error.message}`,
+		details: error.message,
 		statusCode: 500,
+	});
+}
+
+/**
+ * Handle HTTP errors and extract status code
+ */
+function handleHTTPError(error: Error, context: string): CallToolResult {
+	const statusMatch = error.message.match(/HTTP (\d+)/);
+	const statusCode = statusMatch?.[1] ? Number.parseInt(statusMatch[1], 10) : 500;
+
+	return createErrorResult({
+		type: "api",
+		message: `API error: Failed during ${context} - ${error.message}`,
+		details: error.message,
+		statusCode,
 	});
 }
 
@@ -190,7 +204,7 @@ export function createSuccessResult(data: unknown): CallToolResult {
 export function checkItemExists(
 	data: unknown,
 	itemType: string,
-	identifier: string,
+	identifier: string
 ): CallToolResult | null {
 	if (!data || (typeof data === "object" && Object.keys(data).length === 0)) {
 		return createErrorResult({

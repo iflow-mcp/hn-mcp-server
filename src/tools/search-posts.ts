@@ -71,15 +71,28 @@ Supports:
 - Tag filtering (story, comment, poll, show_hn, ask_hn, front_page, author_USERNAME)
 - Numeric filters for points, comments, and dates
 - Pagination with customizable results per page
+- Advanced filtering with OR logic and multiple conditions
 
-Examples:
+Basic Examples:
 - Search for AI stories: { "query": "AI", "tags": ["story"] }
 - Find popular posts: { "query": "Python", "numericFilters": ["points>=100"] }
-- Filter by author: { "query": "", "tags": ["author_pg"] }
+- Filter by author: { "query": "startup", "tags": ["author_pg"] }
 - Date range: { "query": "startup", "numericFilters": ["created_at_i>1640000000"] }
 
-Numeric filter operators: <, <=, =, >=, >
-Numeric filter fields: points, num_comments, created_at_i
+Advanced Filtering Examples:
+- High engagement posts: { "query": "programming", "numericFilters": ["points>=100", "num_comments>=50"] }
+- OR logic for tags: { "query": "web", "tags": ["(story,poll)"] } - returns stories OR polls
+- Author with filters: { "query": "", "tags": ["author_pg", "story"], "numericFilters": ["points>=50"] }
+- Multiple conditions: { "query": "AI", "tags": ["story"], "numericFilters": ["points>=200", "num_comments>=100"] }
+
+Numeric Filter Operators: < (less than), <= (less than or equal), = (equal), >= (greater than or equal), > (greater than)
+Numeric Filter Fields: points, num_comments, created_at_i (Unix timestamp)
+
+Tag Syntax:
+- Single tag: ["story"] - only stories
+- Multiple tags (AND): ["story", "show_hn"] - stories that are also show_hn
+- OR logic: ["(story,poll)"] - stories OR polls
+- Author filter: ["author_USERNAME"] - posts by specific author
 
 Returns paginated results with hits, total count, and page information.`,
 	inputSchema: {
@@ -93,13 +106,13 @@ Returns paginated results with hits, total count, and page information.`,
 				type: "array",
 				items: { type: "string" },
 				description:
-					"Optional filter tags (e.g., ['story'], ['comment'], ['story', 'front_page'])",
+					"Optional filter tags (e.g., ['story'], ['comment'], ['(story,poll)'] for OR logic, ['author_pg'] for author filter)",
 			},
 			numericFilters: {
 				type: "array",
 				items: { type: "string" },
 				description:
-					"Optional numeric filters (e.g., ['points>=100'], ['created_at_i>1640000000'])",
+					"Optional numeric filters (e.g., ['points>=100'], ['num_comments>=50'], ['created_at_i>1640000000']). Multiple filters use AND logic.",
 			},
 			page: {
 				type: "number",

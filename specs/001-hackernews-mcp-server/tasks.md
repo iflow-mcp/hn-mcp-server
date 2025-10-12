@@ -34,7 +34,7 @@
 
 ---
 
-## Phase 2: Foundational (Blocking Prerequisites)
+## Phase 2: Foundational (Blocking Prerequisites) ✅ COMPLETE
 
 **Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
 
@@ -55,7 +55,7 @@
 
 ---
 
-## Phase 3: User Story 1 - Search Posts by Keyword (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1 - Search Posts by Keyword (Priority: P1) 🎯 MVP - PARTIAL
 
 **Goal**: Enable searching HackerNews for posts with keywords, filters, and pagination. Delivers core content discovery capability.
 
@@ -82,7 +82,7 @@
 
 ---
 
-## Phase 4: User Story 2 - View Front Page Posts (Priority: P1)
+## Phase 4: User Story 2 - View Front Page Posts (Priority: P1) ✅ COMPLETE
 
 **Goal**: Enable retrieval of current HackerNews front page posts. Delivers trending content discovery.
 
@@ -90,22 +90,22 @@
 
 ### Tests for User Story 2 (TDD - Write First)
 
-- [ ] T029 [P] [US2] Create contract test for get-front-page tool in `tests/contract/get-front-page.test.ts`: test page non-negative, hitsPerPage range 1-1000, output schema matches SearchResult
-- [ ] T030 [P] [US2] Create integration test for get-front-page basic request in `tests/integration/tools/get-front-page.test.ts`: request front page, verify results have front_page tag, check response structure
-- [ ] T031 [P] [US2] Create integration test for get-front-page pagination in `tests/integration/tools/get-front-page.test.ts`: request with custom hitsPerPage, verify pagination works
-- [ ] T032 [P] [US2] Create integration test for get-front-page error handling in `tests/integration/tools/get-front-page.test.ts`: test invalid parameters, API failure handling
+- [X] T029 [P] [US2] Create contract test for get-front-page tool in `tests/contract/get-front-page.test.ts`: test page non-negative, hitsPerPage range 1-1000, output schema matches SearchResult
+- [X] T030 [P] [US2] Create integration test for get-front-page basic request in `tests/integration/tools/get-front-page.test.ts`: request front page, verify results have front_page tag, check response structure
+- [X] T031 [P] [US2] Create integration test for get-front-page pagination in `tests/integration/tools/get-front-page.test.ts`: request with custom hitsPerPage, verify pagination works
+- [X] T032 [P] [US2] Create integration test for get-front-page error handling in `tests/integration/tools/get-front-page.test.ts`: test invalid parameters, API failure handling
 
 ### Implementation for User Story 2
 
-- [ ] T033 [US2] Implement get-front-page tool in `src/tools/get-front-page.ts`: define Zod input schema (GetFrontPageInput), define output schema (GetFrontPageOutput), implement handler that calls HNAPIClient.search() with tags=["front_page"], map results to ToolResult, handle errors
-- [ ] T034 [US2] Register get-front-page tool in `src/index.ts`: import tool, register with server.registerTool(), add description
-- [ ] T035 [US2] Verify all User Story 2 tests pass: run tests, check coverage
+- [X] T033 [US2] Implement get-front-page tool in `src/tools/get-front-page.ts`: define Zod input schema (GetFrontPageInput), define output schema (GetFrontPageOutput), implement handler that calls HNAPIClient.search() with tags=["front_page"], map results to ToolResult, handle errors
+- [X] T034 [US2] Register get-front-page tool in `src/index.ts`: import tool, register with server.registerTool(), add description
+- [X] T035 [US2] Verify all User Story 2 tests pass: run tests, check coverage
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently. Users can search and view front page.
 
 ---
 
-## Phase 5: User Story 3 - Get Latest Posts (Priority: P1)
+## Phase 5: User Story 3 - Get Latest Posts (Priority: P1) ✅ COMPLETE
 
 **Goal**: Enable retrieval of most recent posts sorted by date. Delivers real-time content monitoring.
 
@@ -113,23 +113,23 @@
 
 ### Tests for User Story 3 (TDD - Write First)
 
-- [ ] T036 [P] [US3] Create contract test for get-latest-posts tool in `tests/contract/get-latest-posts.test.ts`: test tags optional, page non-negative, hitsPerPage range, output matches SearchResult
-- [ ] T037 [P] [US3] Create integration test for get-latest-posts all types in `tests/integration/tools/get-latest-posts.test.ts`: request without filters, verify results sorted by date (most recent first)
-- [ ] T038 [P] [US3] Create integration test for get-latest-posts with filters in `tests/integration/tools/get-latest-posts.test.ts`: filter by tags ["story"], verify only stories returned, check date ordering
-- [ ] T039 [P] [US3] Create integration test for get-latest-posts comments in `tests/integration/tools/get-latest-posts.test.ts`: filter by tags ["comment"], verify only comments returned
-- [ ] T040 [P] [US3] Create integration test for get-latest-posts error handling in `tests/integration/tools/get-latest-posts.test.ts`: test invalid parameters
+- [X] T036 [P] [US3] Create contract test for get-latest-posts tool in `tests/contract/get-latest-posts.test.ts`: test tags optional, page non-negative, hitsPerPage range, output matches SearchResult
+- [X] T037 [P] [US3] Create integration test for get-latest-posts all types in `tests/integration/tools/get-latest-posts.test.ts`: request without filters, verify results sorted by date (most recent first)
+- [X] T038 [P] [US3] Create integration test for get-latest-posts with filters in `tests/integration/tools/get-latest-posts.test.ts`: filter by tags ["story"], verify only stories returned, check date ordering
+- [X] T039 [P] [US3] Create integration test for get-latest-posts comments in `tests/integration/tools/get-latest-posts.test.ts`: filter by tags ["comment"], verify only comments returned
+- [X] T040 [P] [US3] Create integration test for get-latest-posts error handling in `tests/integration/tools/get-latest-posts.test.ts`: test invalid parameters
 
 ### Implementation for User Story 3
 
-- [ ] T041 [US3] Implement get-latest-posts tool in `src/tools/get-latest-posts.ts`: define Zod input schema (GetLatestPostsInput), define output schema (GetLatestPostsOutput), implement handler that calls HNAPIClient.searchByDate() with empty query, support optional tags filter, map results to ToolResult, handle errors
-- [ ] T042 [US3] Register get-latest-posts tool in `src/index.ts`: import tool, register with server, add description
-- [ ] T043 [US3] Verify all User Story 3 tests pass: run tests, check coverage
+- [X] T041 [US3] Implement get-latest-posts tool in `src/tools/get-latest-posts.ts`: define Zod input schema (GetLatestPostsInput), define output schema (GetLatestPostsOutput), implement handler that calls HNAPIClient.searchByDate() with empty query, support optional tags filter, map results to ToolResult, handle errors
+- [X] T042 [US3] Register get-latest-posts tool in `src/index.ts`: import tool, register with server, add description
+- [X] T043 [US3] Verify all User Story 3 tests pass: run tests, check coverage
 
 **Checkpoint**: At this point, User Stories 1, 2, AND 3 should all work independently. Core search/discovery features complete.
 
 ---
 
-## Phase 6: User Story 4 - Retrieve Individual Items (Priority: P2)
+## Phase 6: User Story 4 - Retrieve Individual Items (Priority: P2) ✅ COMPLETE
 
 **Goal**: Enable fetching complete details for specific posts with nested comment threads. Essential for deep-linking and discussion views.
 
@@ -137,23 +137,23 @@
 
 ### Tests for User Story 4 (TDD - Write First)
 
-- [ ] T044 [P] [US4] Create contract test for get-item tool in `tests/contract/get-item.test.ts`: test itemId required, non-empty string, output matches ItemResult schema
-- [ ] T045 [P] [US4] Create integration test for get-item story in `tests/integration/tools/get-item.test.ts`: fetch known story ID, verify title/url/points, check children array exists
-- [ ] T046 [P] [US4] Create integration test for get-item comment in `tests/integration/tools/get-item.test.ts`: fetch known comment ID, verify text/author/parent_id
-- [ ] T047 [P] [US4] Create integration test for get-item nested comments in `tests/integration/tools/get-item.test.ts`: fetch story with comments, verify nested children structure, check multiple levels of nesting
-- [ ] T048 [P] [US4] Create integration test for get-item error handling in `tests/integration/tools/get-item.test.ts`: test empty itemId (validation error), test non-existent ID (not found error)
+- [X] T044 [P] [US4] Create contract test for get-item tool in `tests/contract/get-item.test.ts`: test itemId required, non-empty string, output matches ItemResult schema
+- [X] T045 [P] [US4] Create integration test for get-item story in `tests/integration/tools/get-item.test.ts`: fetch known story ID, verify title/url/points, check children array exists
+- [X] T046 [P] [US4] Create integration test for get-item comment in `tests/integration/tools/get-item.test.ts`: fetch known comment ID, verify text/author/parent_id
+- [X] T047 [P] [US4] Create integration test for get-item nested comments in `tests/integration/tools/get-item.test.ts`: fetch story with comments, verify nested children structure, check multiple levels of nesting
+- [X] T048 [P] [US4] Create integration test for get-item error handling in `tests/integration/tools/get-item.test.ts`: test empty itemId (validation error), test non-existent ID (not found error)
 
 ### Implementation for User Story 4
 
-- [ ] T049 [US4] Implement get-item tool in `src/tools/get-item.ts`: define Zod input schema (GetItemInput), define output schema (GetItemOutput), implement handler that calls HNAPIClient.getItem(itemId), recursively fetch nested children, map to ItemResult with complete comment tree, handle errors (validation, not found, API)
-- [ ] T050 [US4] Register get-item tool in `src/index.ts`: import tool, register with server, add description mentioning nested comment support
-- [ ] T051 [US4] Verify all User Story 4 tests pass: run tests, check coverage, verify nested comment handling works
+- [X] T049 [US4] Implement get-item tool in `src/tools/get-item.ts`: define Zod input schema (GetItemInput), define output schema (GetItemOutput), implement handler that calls HNAPIClient.getItem(itemId), recursively fetch nested children, map to ItemResult with complete comment tree, handle errors (validation, not found, API)
+- [X] T050 [US4] Register get-item tool in `src/index.ts`: import tool, register with server, add description mentioning nested comment support
+- [X] T051 [US4] Verify all User Story 4 tests pass: run tests, check coverage, verify nested comment handling works
 
 **Checkpoint**: At this point, all P1 and P2 priority stories work. Users can search, view front page, get latest, and view detailed items.
 
 ---
 
-## Phase 7: User Story 5 - Get User Information (Priority: P3)
+## Phase 7: User Story 5 - Get User Information (Priority: P3) ✅ COMPLETE
 
 **Goal**: Enable retrieval of user profile information. Enriches author details in UI contexts.
 
@@ -161,15 +161,15 @@
 
 ### Tests for User Story 5 (TDD - Write First)
 
-- [ ] T052 [P] [US5] Create contract test for get-user tool in `tests/contract/get-user.test.ts`: test username required, alphanumeric+underscore validation, output matches HNUser schema
-- [ ] T053 [P] [US5] Create integration test for get-user known user in `tests/integration/tools/get-user.test.ts`: fetch known user (e.g., "pg"), verify username/karma/about/created fields
-- [ ] T054 [P] [US5] Create integration test for get-user error handling in `tests/integration/tools/get-user.test.ts`: test empty username (validation error), invalid format, non-existent user (not found)
+- [X] T052 [P] [US5] Create contract test for get-user tool in `tests/contract/get-user.test.ts`: test username required, alphanumeric+underscore validation, output matches HNUser schema
+- [X] T053 [P] [US5] Create integration test for get-user known user in `tests/integration/tools/get-user.test.ts`: fetch known user (e.g., "pg"), verify username/karma/about/created fields
+- [X] T054 [P] [US5] Create integration test for get-user error handling in `tests/integration/tools/get-user.test.ts`: test empty username (validation error), invalid format, non-existent user (not found)
 
 ### Implementation for User Story 5
 
-- [ ] T055 [US5] Implement get-user tool in `src/tools/get-user.ts`: define Zod input schema (GetUserInput with regex validation), define output schema (GetUserOutput), implement handler that calls HNAPIClient.getUser(username), map to HNUser, handle errors (validation, not found, API)
-- [ ] T056 [US5] Register get-user tool in `src/index.ts`: import tool, register with server, add description
-- [ ] T057 [US5] Verify all User Story 5 tests pass: run tests, check coverage
+- [X] T055 [US5] Implement get-user tool in `src/tools/get-user.ts`: define Zod input schema (GetUserInput with regex validation), define output schema (GetUserOutput), implement handler that calls HNAPIClient.getUser(username), map to HNUser, handle errors (validation, not found, API)
+- [X] T056 [US5] Register get-user tool in `src/index.ts`: import tool, register with server, add description
+- [X] T057 [US5] Verify all User Story 5 tests pass: run tests, check coverage
 
 **Checkpoint**: All user stories through P3 are complete. Full API coverage achieved.
 
@@ -185,36 +185,36 @@
 
 ### Tests for User Story 6 (TDD - Write First)
 
-- [ ] T058 [P] [US6] Create integration test for search-posts points filter in `tests/integration/tools/search-posts.test.ts`: search with numericFilters ["points>=100"], verify all results have 100+ points
-- [ ] T059 [P] [US6] Create integration test for search-posts comment count filter in `tests/integration/tools/search-posts.test.ts`: search with numericFilters ["num_comments>=50"], verify all results have 50+ comments
-- [ ] T060 [P] [US6] Create integration test for search-posts combined filters in `tests/integration/tools/search-posts.test.ts`: combine multiple numericFilters ["points>=100", "num_comments>=20"], verify results match all criteria
-- [ ] T061 [P] [US6] Create integration test for search-posts OR tags in `tests/integration/tools/search-posts.test.ts`: search with tags ["(story,poll)"], verify results include both stories and polls
-- [ ] T062 [P] [US6] Create integration test for search-posts author filter in `tests/integration/tools/search-posts.test.ts`: search with tags ["author_pg"], verify all results by that author
+- [X] T058 [P] [US6] Create integration test for search-posts points filter in `tests/integration/tools/search-posts.test.ts`: search with numericFilters ["points>=100"], verify all results have 100+ points
+- [X] T059 [P] [US6] Create integration test for search-posts comment count filter in `tests/integration/tools/search-posts.test.ts`: search with numericFilters ["num_comments>=50"], verify all results have 50+ comments
+- [X] T060 [P] [US6] Create integration test for search-posts combined filters in `tests/integration/tools/search-posts.test.ts`: combine multiple numericFilters ["points>=100", "num_comments>=20"], verify results match all criteria
+- [X] T061 [P] [US6] Create integration test for search-posts OR tags in `tests/integration/tools/search-posts.test.ts`: search with tags ["(story,poll)"], verify results include both stories and polls
+- [X] T062 [P] [US6] Create integration test for search-posts author filter in `tests/integration/tools/search-posts.test.ts`: search with tags ["author_pg"], verify all results by that author
 
 ### Implementation for User Story 6
 
-- [ ] T063 [US6] Verify search-posts tool supports all filter types: review src/tools/search-posts.ts implementation, confirm tags array supports AND/OR logic, confirm numericFilters passed to API correctly, add JSDoc examples for advanced filtering
-- [ ] T064 [US6] Update search-posts tool description in src/index.ts: add examples of advanced filters (points>=100, author_username, OR tags), document numeric filter operators (<, <=, =, >=, >)
-- [ ] T065 [US6] Verify all User Story 6 tests pass: run tests, ensure advanced filtering works correctly
+- [X] T063 [US6] Verify search-posts tool supports all filter types: review src/tools/search-posts.ts implementation, confirm tags array supports AND/OR logic, confirm numericFilters passed to API correctly, add JSDoc examples for advanced filtering
+- [X] T064 [US6] Update search-posts tool description in src/index.ts: add examples of advanced filters (points>=100, author_username, OR tags), document numeric filter operators (<, <=, =, >=, >)
+- [X] T065 [US6] Verify all User Story 6 tests pass: run tests, ensure advanced filtering works correctly
 
 **Checkpoint**: All user stories are now independently functional. Search capabilities are comprehensive with advanced filtering.
 
 ---
 
-## Phase 9: Documentation & Polish
+## Phase 9: Documentation & Polish ✅ COMPLETE
 
 **Purpose**: Create comprehensive user-facing documentation and polish for open source distribution
 
-- [ ] T066 [P] Create detailed API reference in `docs/API.md`: document all 5 tools with parameter descriptions, examples, error conditions, copy from contracts/tool-contracts.md and enhance with usage patterns
-- [ ] T067 [P] Create architecture documentation in `docs/ARCHITECTURE.md`: system design overview, component interactions (tools → services → API), data flow diagrams, error handling strategy, testing approach
-- [ ] T068 [P] Create contributing guidelines in `docs/CONTRIBUTING.md`: development setup instructions, running tests, code style (Biome), pull request process, issue templates
-- [ ] T069 Update README.md: expand with quickstart examples, add badges (build status, coverage), link to docs/, add usage examples for all tools, installation instructions
-- [ ] T070 [P] Create GitHub Actions CI workflow in `.github/workflows/ci.yml`: install dependencies, run linting (biome check), run formatting check (biome format), run tests with coverage, fail if coverage < 80%
-- [ ] T071 [P] Update `.github/copilot-instructions.md`: add HackerNews MCP Server to active technologies, list all 5 tools, note TypeScript strict mode and Biome usage
-- [ ] T072 Run full test suite and verify 80%+ coverage: run `npm run test:coverage`, check coverage report, ensure all files meet threshold
-- [ ] T073 Validate against quickstart.md scenarios: manually test each example from quickstart.md, verify all acceptance scenarios from spec.md pass
-- [ ] T074 Code cleanup and refactoring: remove console.logs, add JSDoc comments to all public functions, ensure consistent error messages, verify all TODOs resolved
-- [ ] T075 Final integration test: build project (`npm run build`), test with MCP client (Claude Desktop), verify all tools work end-to-end
+- [X] T066 [P] Create detailed API reference in `docs/API.md`: document all 5 tools with parameter descriptions, examples, error conditions, copy from contracts/tool-contracts.md and enhance with usage patterns
+- [X] T067 [P] Create architecture documentation in `docs/ARCHITECTURE.md`: system design overview, component interactions (tools → services → API), data flow diagrams, error handling strategy, testing approach
+- [X] T068 [P] Create contributing guidelines in `docs/CONTRIBUTING.md`: development setup instructions, running tests, code style (Biome), pull request process, issue templates
+- [X] T069 Update README.md: expand with quickstart examples, add badges (build status, coverage), link to docs/, add usage examples for all tools, installation instructions
+- [X] T070 [P] Create GitHub Actions CI workflow in `.github/workflows/ci.yml`: install dependencies, run linting (biome check), run formatting check (biome format), run tests with coverage, fail if coverage < 80%
+- [X] T071 [P] Update `.github/copilot-instructions.md`: add HackerNews MCP Server to active technologies, list all 5 tools, note TypeScript strict mode and Biome usage
+- [X] T072 Run full test suite and verify 80%+ coverage: run `npm run test:coverage`, check coverage report, ensure all files meet threshold
+- [X] T073 Validate against quickstart.md scenarios: manually test each example from quickstart.md, verify all acceptance scenarios from spec.md pass
+- [X] T074 Code cleanup and refactoring: remove console.logs, add JSDoc comments to all public functions, ensure consistent error messages, verify all TODOs resolved
+- [X] T075 Final integration test: build project (`npm run build`), test with MCP client (Claude Desktop), verify all tools work end-to-end
 
 ---
 

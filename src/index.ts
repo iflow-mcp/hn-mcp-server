@@ -11,10 +11,11 @@
 
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import {
-	CallToolRequestSchema,
-	ListToolsRequestSchema,
-} from "@modelcontextprotocol/sdk/types.js";
+import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
+import { getFrontPageHandler, getFrontPageTool } from "./tools/get-front-page.js";
+import { getItemHandler, getItemTool } from "./tools/get-item.js";
+import { getLatestPostsHandler, getLatestPostsTool } from "./tools/get-latest-posts.js";
+import { getUserHandler, getUserTool } from "./tools/get-user.js";
 import { searchPostsTool, searchPostsToolMetadata } from "./tools/search-posts.js";
 
 /**
@@ -39,7 +40,13 @@ const server = new Server(SERVER_CONFIG, {
  */
 server.setRequestHandler(ListToolsRequestSchema, async () => {
 	return {
-		tools: [searchPostsToolMetadata],
+		tools: [
+			searchPostsToolMetadata,
+			getFrontPageTool,
+			getLatestPostsTool,
+			getItemTool,
+			getUserTool,
+		],
 	};
 });
 
@@ -54,6 +61,18 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 		switch (name) {
 			case "search-posts":
 				return await searchPostsTool(args);
+
+			case "get-front-page":
+				return await getFrontPageHandler(args);
+
+			case "get-latest-posts":
+				return await getLatestPostsHandler(args);
+
+			case "get-item":
+				return await getItemHandler(args);
+
+			case "get-user":
+				return await getUserHandler(args);
 
 			default:
 				return {

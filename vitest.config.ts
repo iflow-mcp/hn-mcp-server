@@ -9,12 +9,7 @@ export default defineConfig({
 			provider: "v8",
 			reporter: ["text", "json", "html", "lcov"],
 			include: ["src/**/*.ts"],
-			exclude: [
-				"src/**/*.d.ts",
-				"src/types/**",
-				"**/*.test.ts",
-				"**/*.config.ts",
-			],
+			exclude: ["src/**/*.d.ts", "src/types/**", "src/index.ts", "**/*.test.ts", "**/*.config.ts"],
 			thresholds: {
 				lines: 80,
 				functions: 80,

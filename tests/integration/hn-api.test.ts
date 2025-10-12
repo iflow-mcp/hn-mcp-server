@@ -146,28 +146,32 @@ describe(
 				expect(result.author).toBeDefined();
 			});
 
-			it("should include nested children for items with comments", async () => {
-				// Using a story that likely has comments (recent popular story)
-				// Note: This test may need adjustment based on what's available
-				const searchResult = await client.search({
-					query: "",
-					tags: ["story", "front_page"],
-					numericFilters: ["num_comments>10"],
-					hitsPerPage: 1,
-				});
+			it(
+				"should include nested children for items with comments",
+				async () => {
+					// Using a story that likely has comments (recent popular story)
+					// Note: This test may need adjustment based on what's available
+					const searchResult = await client.search({
+						query: "",
+						tags: ["story", "front_page"],
+						numericFilters: ["num_comments>10"],
+						hitsPerPage: 1,
+					});
 
-				if (searchResult.hits.length > 0) {
-					const itemId = searchResult.hits[0]?.objectID;
-					if (itemId) {
-						const result = await client.getItem(itemId);
+					if (searchResult.hits.length > 0) {
+						const itemId = searchResult.hits[0]?.objectID;
+						if (itemId) {
+							const result = await client.getItem(itemId);
 
-						expect(result.id).toBe(itemId);
-						expect(result.children).toBeInstanceOf(Array);
-						// Should have at least some comments
-						expect(result.children.length).toBeGreaterThan(0);
+							expect(result.id).toBe(itemId);
+							expect(result.children).toBeInstanceOf(Array);
+							// Should have at least some comments
+							expect(result.children.length).toBeGreaterThan(0);
+						}
 					}
-				}
-			}, TEST_TIMEOUT);
+				},
+				TEST_TIMEOUT
+			);
 
 			it("should throw error for non-existent item", async () => {
 				// Using a very high number that likely doesn't exist
@@ -198,9 +202,7 @@ describe(
 			});
 
 			it("should throw error for non-existent user", async () => {
-				await expect(
-					client.getUser("thisuserdefinitelydoesnotexist12345xyz"),
-				).rejects.toThrow();
+				await expect(client.getUser("thisuserdefinitelydoesnotexist12345xyz")).rejects.toThrow();
 			});
 		});
 
@@ -212,7 +214,7 @@ describe(
 				await expect(
 					shortTimeoutClient.search({
 						query: "test",
-					}),
+					})
 				).rejects.toThrow(/timeout/i);
 			});
 
@@ -223,7 +225,7 @@ describe(
 				await expect(
 					invalidClient.search({
 						query: "test",
-					}),
+					})
 				).rejects.toThrow();
 			});
 		});
@@ -264,5 +266,5 @@ describe(
 			});
 		});
 	},
-	{ timeout: TEST_TIMEOUT },
+	{ timeout: TEST_TIMEOUT }
 );

@@ -7,12 +7,12 @@
 import { describe, expect, it } from "vitest";
 import { ZodError, z } from "zod";
 import {
+	type ErrorResponse,
 	checkItemExists,
 	createErrorResult,
 	createSuccessResult,
 	handleAPIError,
 	handleValidationError,
-	type ErrorResponse,
 } from "../../src/utils/error-handlers.js";
 
 describe("createErrorResult", () => {
@@ -73,7 +73,10 @@ describe("handleValidationError", () => {
 
 	it("should include all validation errors in details", () => {
 		const schema = z.object({
-			username: z.string().min(1).regex(/^[a-zA-Z0-9_]+$/),
+			username: z
+				.string()
+				.min(1)
+				.regex(/^[a-zA-Z0-9_]+$/),
 			page: z.number().nonnegative(),
 		});
 

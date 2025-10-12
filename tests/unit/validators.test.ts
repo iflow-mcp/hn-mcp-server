@@ -98,9 +98,7 @@ describe("GetFrontPageInputSchema", () => {
 
 	it("should reject invalid hitsPerPage range", () => {
 		expect(() => validateInput(GetFrontPageInputSchema, { hitsPerPage: 0 })).toThrow(ZodError);
-		expect(() => validateInput(GetFrontPageInputSchema, { hitsPerPage: 1001 })).toThrow(
-			ZodError,
-		);
+		expect(() => validateInput(GetFrontPageInputSchema, { hitsPerPage: 1001 })).toThrow(ZodError);
 	});
 });
 
@@ -188,15 +186,9 @@ describe("GetUserInputSchema", () => {
 	});
 
 	it("should reject username with special characters", () => {
-		expect(() => validateInput(GetUserInputSchema, { username: "user@name" })).toThrow(
-			ZodError,
-		);
-		expect(() => validateInput(GetUserInputSchema, { username: "user-name" })).toThrow(
-			ZodError,
-		);
-		expect(() => validateInput(GetUserInputSchema, { username: "user.name" })).toThrow(
-			ZodError,
-		);
+		expect(() => validateInput(GetUserInputSchema, { username: "user@name" })).toThrow(ZodError);
+		expect(() => validateInput(GetUserInputSchema, { username: "user-name" })).toThrow(ZodError);
+		expect(() => validateInput(GetUserInputSchema, { username: "user.name" })).toThrow(ZodError);
 	});
 
 	it("should reject missing username", () => {

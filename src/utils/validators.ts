@@ -113,7 +113,7 @@ export function validateInput<T>(schema: z.ZodSchema<T>, input: unknown): T {
  */
 export function safeValidateInput<T>(
 	schema: z.ZodSchema<T>,
-	input: unknown,
+	input: unknown
 ): { success: true; data: T } | { success: false; error: z.ZodError } {
 	const result = schema.safeParse(input);
 	return result;

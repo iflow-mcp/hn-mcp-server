@@ -51,7 +51,7 @@ export class HNAPIClient {
 	 * @returns Parsed JSON response
 	 * @throws Error on network failure, timeout, or non-OK response
 	 */
-	private async fetchWithTimeout(url: string): Promise<any> {
+	private async fetchWithTimeout(url: string): Promise<unknown> {
 		const controller = new AbortController();
 		const timeoutId = setTimeout(() => controller.abort(), this.timeout);
 
@@ -137,7 +137,7 @@ export class HNAPIClient {
 	async search(params: SearchParams): Promise<SearchResult> {
 		const queryString = this.buildQueryString(params);
 		const url = `${this.baseUrl}/search?${queryString}`;
-		return await this.fetchWithTimeout(url);
+		return (await this.fetchWithTimeout(url)) as SearchResult;
 	}
 
 	/**
@@ -159,7 +159,7 @@ export class HNAPIClient {
 	async searchByDate(params: Partial<SearchParams>): Promise<SearchResult> {
 		const queryString = this.buildQueryString(params);
 		const url = `${this.baseUrl}/search_by_date?${queryString}`;
-		return await this.fetchWithTimeout(url);
+		return (await this.fetchWithTimeout(url)) as SearchResult;
 	}
 
 	/**
@@ -179,7 +179,7 @@ export class HNAPIClient {
 	async getItem(itemId: string): Promise<ItemResult> {
 		const url = `${this.baseUrl}/items/${itemId}`;
 		const rawItem = await this.fetchWithTimeout(url);
-		
+
 		// Transform the raw API response to match our ItemResult type
 		// The HN API returns id as number, but we want string
 		return this.transformItemResult(rawItem);
@@ -189,14 +189,13 @@ export class HNAPIClient {
 	 * Transform raw API item to ItemResult type (recursively)
 	 * Converts id from number to string for all items in the tree
 	 */
-	private transformItemResult(item: any): ItemResult {
+	private transformItemResult(item: unknown): ItemResult {
+		const itemObj = item as ItemResult & { children?: unknown[] };
 		return {
-			...item,
-			id: String(item.id),
-			children: (item.children || []).map((child: any) => 
-				this.transformItemResult(child)
-			),
-		};
+			...itemObj,
+			id: String(itemObj.id),
+			children: (itemObj.children || []).map((child: unknown) => this.transformItemResult(child)),
+		} as ItemResult;
 	}
 
 	/**
@@ -214,7 +213,7 @@ export class HNAPIClient {
 	 */
 	async getUser(username: string): Promise<HNUser> {
 		const url = `${this.baseUrl}/users/${username}`;
-		return await this.fetchWithTimeout(url);
+		return (await this.fetchWithTimeout(url)) as HNUser;
 	}
 }
 
