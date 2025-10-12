@@ -22,15 +22,15 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project directory structure: `src/`, `src/tools/`, `src/services/`, `src/types/`, `src/utils/`, `tests/unit/`, `tests/integration/`, `tests/contract/`, `docs/`, `.github/workflows/`
-- [ ] T002 Initialize Node.js project with `package.json`: name "hn-mcp-server", version "1.0.0", type "module", dependencies: `@modelcontextprotocol/sdk`, `zod`, devDependencies: `typescript`, `@biomejs/biome`, `vitest`, `@types/node`
-- [ ] T003 [P] Create TypeScript configuration in `tsconfig.json`: strict mode enabled, target ES2022, module ESNext, moduleResolution node16, outDir dist
-- [ ] T004 [P] Create Biome configuration in `biome.json`: enable linting and formatting, TypeScript support, line width 100, recommended rules
-- [ ] T005 [P] Create Vitest configuration in `vitest.config.ts`: coverage enabled with c8, threshold 80%, include tests/**/*.test.ts
-- [ ] T006 [P] Create `.gitignore`: node_modules, dist, coverage, .env, .DS_Store
-- [ ] T007 [P] Create `README.md` with project overview, installation instructions, and basic usage
-- [ ] T008 [P] Create `LICENSE` file with MIT license
-- [ ] T009 Add npm scripts to `package.json`: build (tsc), test (vitest), lint (biome check), format (biome format --write), dev (tsc --watch)
+- [X] T001 Create project directory structure: `src/`, `src/tools/`, `src/services/`, `src/types/`, `src/utils/`, `tests/unit/`, `tests/integration/`, `tests/contract/`, `docs/`, `.github/workflows/`
+- [X] T002 Initialize Node.js project with `package.json`: name "hn-mcp-server", version "1.0.0", type "module", dependencies: `@modelcontextprotocol/sdk`, `zod`, devDependencies: `typescript`, `@biomejs/biome`, `vitest`, `@types/node`
+- [X] T003 [P] Create TypeScript configuration in `tsconfig.json`: strict mode enabled, target ES2022, module ESNext, moduleResolution node16, outDir dist
+- [X] T004 [P] Create Biome configuration in `biome.json`: enable linting and formatting, TypeScript support, line width 100, recommended rules
+- [X] T005 [P] Create Vitest configuration in `vitest.config.ts`: coverage enabled with c8, threshold 80%, include tests/**/*.test.ts
+- [X] T006 [P] Create `.gitignore`: node_modules, dist, coverage, .env, .DS_Store
+- [X] T007 [P] Create `README.md` with project overview, installation instructions, and basic usage
+- [X] T008 [P] Create `LICENSE` file with MIT license
+- [X] T009 Add npm scripts to `package.json`: build (tsc), test (vitest), lint (biome check), format (biome format --write), dev (tsc --watch)
 
 ---
 
@@ -40,16 +40,16 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T010 [P] Define HackerNews API types in `src/types/hn-types.ts`: HNItem, HNStory, HNComment, HNUser, SearchResult, ItemResult (copy from contracts/types.ts)
-- [ ] T011 [P] Define MCP types in `src/types/mcp-types.ts`: ToolResultContent, ToolResult, APIError, ValidationError, ServerConfig, ToolMetadata (copy from contracts/types.ts)
-- [ ] T012 [P] Create input/output type definitions in `src/types/index.ts`: export all tool input/output types from contracts/types.ts
-- [ ] T013 Create HackerNews API client service in `src/services/hn-api.ts`: class HNAPIClient with methods: search(), searchByDate(), getItem(), getUser(), base URL constant, fetch wrapper with timeout (5s), error handling
-- [ ] T014 Create validation utilities in `src/utils/validators.ts`: helper functions for validating query strings, page numbers, hitsPerPage range, username format, itemId format
-- [ ] T015 Create error handler utilities in `src/utils/error-handlers.ts`: functions to map API errors to MCP error responses, format validation errors, handle network errors, handle rate limit errors (429)
-- [ ] T016 Write unit tests for validators in `tests/unit/validators.test.ts`: test all validation rules from data-model.md
-- [ ] T017 Write unit tests for error handlers in `tests/unit/error-handlers.test.ts`: test all error mapping functions
-- [ ] T018 Write integration tests for HackerNews API client in `tests/integration/hn-api.test.ts`: test all API methods with real API calls, handle timeouts, handle API errors
-- [ ] T019 Initialize MCP server in `src/index.ts`: import McpServer from SDK, create server instance with name "hackernews-mcp-server" and version "1.0.0", setup StdioServerTransport, add error handling, connect server to transport
+- [X] T010 [P] Define HackerNews API types in `src/types/hn-types.ts`: HNItem, HNStory, HNComment, HNUser, SearchResult, ItemResult (copy from contracts/types.ts)
+- [X] T011 [P] Define MCP types in `src/types/mcp-types.ts`: ToolResultContent, ToolResult, APIError, ValidationError, ServerConfig, ToolMetadata (copy from contracts/types.ts)
+- [X] T012 [P] Create input/output type definitions in `src/types/index.ts`: export all tool input/output types from contracts/types.ts
+- [X] T013 Create HackerNews API client service in `src/services/hn-api.ts`: class HNAPIClient with methods: search(), searchByDate(), getItem(), getUser(), base URL constant, fetch wrapper with timeout (5s), error handling
+- [X] T014 Create validation utilities in `src/utils/validators.ts`: helper functions for validating query strings, page numbers, hitsPerPage range, username format, itemId format
+- [X] T015 Create error handler utilities in `src/utils/error-handlers.ts`: functions to map API errors to MCP error responses, format validation errors, handle network errors, handle rate limit errors (429)
+- [X] T016 Write unit tests for validators in `tests/unit/validators.test.ts`: test all validation rules from data-model.md
+- [X] T017 Write unit tests for error handlers in `tests/unit/error-handlers.test.ts`: test all error mapping functions
+- [X] T018 Write integration tests for HackerNews API client in `tests/integration/hn-api.test.ts`: test all API methods with real API calls, handle timeouts, handle API errors
+- [X] T019 Initialize MCP server in `src/index.ts`: import McpServer from SDK, create server instance with name "hackernews-mcp-server" and version "1.0.0", setup StdioServerTransport, add error handling, connect server to transport
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -65,18 +65,18 @@
 
 **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T020 [P] [US1] Create contract test for search-posts tool input validation in `tests/contract/search-posts.test.ts`: test query min length, tags array optional, numericFilters format, page non-negative, hitsPerPage range 1-1000
-- [ ] T021 [P] [US1] Create contract test for search-posts tool output schema in `tests/contract/search-posts.test.ts`: verify SearchResult structure, hits array, pagination fields, response matches Zod schema
-- [ ] T022 [P] [US1] Create integration test for search-posts basic search in `tests/integration/tools/search-posts.test.ts`: search for "Python", verify results contain keyword, check response structure
-- [ ] T023 [P] [US1] Create integration test for search-posts with filters in `tests/integration/tools/search-posts.test.ts`: search with tags ["story"], numericFilters ["points>=100"], verify filtered results
-- [ ] T024 [P] [US1] Create integration test for search-posts pagination in `tests/integration/tools/search-posts.test.ts`: request page 0 and page 1, verify different results, check pagination metadata
-- [ ] T025 [P] [US1] Create integration test for search-posts error handling in `tests/integration/tools/search-posts.test.ts`: test empty query (validation error), test API failure handling
+- [X] T020 [P] [US1] Create contract test for search-posts tool input validation in `tests/contract/search-posts.test.ts`: test query min length, tags array optional, numericFilters format, page non-negative, hitsPerPage range 1-1000
+- [X] T021 [P] [US1] Create contract test for search-posts tool output schema in `tests/contract/search-posts.test.ts`: verify SearchResult structure, hits array, pagination fields, response matches Zod schema
+- [X] T022 [P] [US1] Create integration test for search-posts basic search in `tests/integration/tools/search-posts.test.ts`: search for "Python", verify results contain keyword, check response structure
+- [X] T023 [P] [US1] Create integration test for search-posts with filters in `tests/integration/tools/search-posts.test.ts`: search with tags ["story"], numericFilters ["points>=100"], verify filtered results
+- [X] T024 [P] [US1] Create integration test for search-posts pagination in `tests/integration/tools/search-posts.test.ts`: request page 0 and page 1, verify different results, check pagination metadata
+- [X] T025 [P] [US1] Create integration test for search-posts error handling in `tests/integration/tools/search-posts.test.ts`: test empty query (validation error), test API failure handling
 
 ### Implementation for User Story 1
 
-- [ ] T026 [US1] Implement search-posts tool in `src/tools/search-posts.ts`: define Zod input schema (SearchPostsInput), define output schema (SearchPostsOutput), implement handler function that calls HNAPIClient.search(), map results to ToolResult format, handle validation errors, handle API errors, export tool registration function
-- [ ] T027 [US1] Register search-posts tool in `src/index.ts`: import search-posts tool, register with server.registerTool(), include comprehensive description for LLM understanding
-- [ ] T028 [US1] Verify all User Story 1 tests pass: run `npm test -- search-posts`, verify 100% pass rate, check test coverage for search-posts tool
+- [X] T026 [US1] Implement search-posts tool in `src/tools/search-posts.ts`: define Zod input schema (SearchPostsInput), define output schema (SearchPostsOutput), implement handler function that calls HNAPIClient.search(), map results to ToolResult format, handle validation errors, handle API errors, export tool registration function
+- [X] T027 [US1] Register search-posts tool in `src/index.ts`: import search-posts tool, register with server.registerTool(), include comprehensive description for LLM understanding
+- [X] T028 [US1] Verify all User Story 1 tests pass: run `npm test -- search-posts`, verify 100% pass rate, check test coverage for search-posts tool
 
 **Checkpoint**: At this point, User Story 1 (search-posts) should be fully functional and testable independently. Users can search HackerNews and get relevant results.
 

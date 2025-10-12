@@ -302,7 +302,7 @@ server.registerTool(
   'get-item',
   {
     title: 'Get HackerNews Item',
-    description: 'Retrieve complete details for a specific HackerNews item (story, comment, poll) by its ID. Returns full nested comment tree for stories. Useful for viewing complete discussions and comment threads.',
+    description: 'Retrieve complete details for a specific HackerNews item (story, comment, poll) by its ID. Returns full nested comment tree for stories. The API returns numeric IDs which are converted to strings for consistency.',
     inputSchema: {
       itemId: z.string().min(1).describe('HackerNews item ID (e.g., "123456")')
     },
@@ -317,6 +317,8 @@ server.registerTool(
       text: z.string().nullable(),
       points: z.number().nullable(),
       parent_id: z.number().nullable(),
+      story_id: z.number(),
+      options: z.array(z.number()),
       children: z.array(z.any())
     }
   },
@@ -333,7 +335,7 @@ server.registerTool(
 **Output Format**:
 ```typescript
 {
-  id: string,
+  id: string,               // Converted from number
   created_at: string,
   created_at_i: number,
   type: 'story' | 'comment' | 'poll' | 'pollopt',
@@ -343,41 +345,38 @@ server.registerTool(
   text: string | null,
   points: number | null,
   parent_id: number | null,
-  children: ItemResult[]  // Nested recursively
+  story_id: number,         // Always present
+  options: number[],        // Empty array except for polls
+  children: ItemResult[]    // Nested recursively
 }
 ```
 
 **Success Example (Story with Comments)**:
 ```json
 {
-  "id": "123456",
-  "created_at": "2025-10-12T10:00:00.000Z",
-  "created_at_i": 1728730800,
+  "id": "1",
+  "created_at": "2006-10-09T18:21:51.000Z",
+  "created_at_i": 1160418111,
   "type": "story",
   "author": "pg",
-  "title": "How to Start a Startup",
-  "url": "https://example.com",
-  "points": 500,
+  "title": "Y Combinator",
+  "url": "http://ycombinator.com",
+  "text": null,
+  "points": 57,
   "parent_id": null,
+  "story_id": 1,
+  "options": [],
   "children": [
     {
-      "id": "123457",
+      "id": "15",
       "type": "comment",
-      "author": "user1",
-      "text": "Great article!",
-      "points": 15,
-      "parent_id": 123456,
-      "children": [
-        {
-          "id": "123458",
-          "type": "comment",
-          "author": "user2",
-          "text": "I agree!",
-          "points": 3,
-          "parent_id": 123457,
-          "children": []
-        }
-      ]
+      "author": "sama",
+      "text": "Great post!",
+      "points": null,
+      "parent_id": 1,
+      "story_id": 1,
+      "options": [],
+      "children": []
     }
   ]
 }
@@ -393,6 +392,8 @@ server.registerTool(
 
 **Usage Notes**:
 - Returns complete nested comment tree (can be deeply nested)
+- The API returns `id` as a number, but it's converted to string by the client
+- `story_id` and `options` fields are always present (per actual API response)
 - No depth limit on children
 - Deleted items may return null or error
 - Processing time increases with comment count
@@ -409,15 +410,14 @@ server.registerTool(
   'get-user',
   {
     title: 'Get HackerNews User Profile',
-    description: 'Retrieve public profile information for a HackerNews user by username. Returns karma score, account creation date, and bio. Useful for viewing author details and reputation.',
+    description: 'Retrieve public profile information for a HackerNews user by username. Returns karma score and optional bio. Note: The HackerNews API does not return account creation dates.',
     inputSchema: {
       username: z.string().min(1).regex(/^[a-zA-Z0-9_]+$/).describe('HackerNews username (alphanumeric and underscore only)')
     },
     outputSchema: {
       username: z.string(),
       karma: z.number(),
-      about: z.string().nullable(),
-      created: z.number()
+      about: z.string().nullable().optional()
     }
   },
   async (params) => { /* implementation */ }
@@ -435,8 +435,7 @@ server.registerTool(
 {
   username: string,
   karma: number,
-  about: string | null,
-  created: number  // Unix timestamp
+  about?: string | null  // Optional bio text
 }
 ```
 
@@ -444,9 +443,8 @@ server.registerTool(
 ```json
 {
   "username": "pg",
-  "karma": 155678,
-  "about": "Founder of Y Combinator. Creator of Arc programming language.",
-  "created": 1160418111
+  "karma": 157316,
+  "about": "Bug fixer."
 }
 ```
 

@@ -123,11 +123,8 @@ export interface HNUser {
   /** User's karma score */
   karma: number;
   
-  /** User's bio/about text (HTML may be present) */
-  about: string | null;
-  
-  /** Account creation timestamp (Unix timestamp) */
-  created: number;
+  /** User's bio/about text (HTML may be present, optional) */
+  about?: string | null;
 }
 
 /**
@@ -167,7 +164,7 @@ export interface SearchResult {
  * Returned by the items/:id endpoint.
  */
 export interface ItemResult {
-  /** Item ID */
+  /** Item ID (number from API, should be converted to string) */
   id: string;
   
   /** ISO 8601 timestamp */
@@ -182,22 +179,28 @@ export interface ItemResult {
   /** Author username */
   author: string;
   
-  /** Item title (for stories) */
+  /** Item title (for stories, null for comments) */
   title: string | null;
   
-  /** URL (for link stories) */
+  /** URL (for link stories, null otherwise) */
   url: string | null;
   
-  /** Text content (for comments and text posts) */
+  /** Text content (for comments and text posts, null otherwise) */
   text: string | null;
   
-  /** Upvote count */
+  /** Upvote count (null for some item types) */
   points: number | null;
   
-  /** Parent item ID (for comments) */
+  /** Parent item ID (for comments, null for top-level items) */
   parent_id: number | null;
   
-  /** Nested children (full recursive tree) */
+  /** Story ID (for comments, same as id for stories) */
+  story_id: number;
+  
+  /** Options array (for polls, empty array otherwise) */
+  options: number[];
+  
+  /** Nested children (full recursive tree with same structure) */
   children: ItemResult[];
 }
 

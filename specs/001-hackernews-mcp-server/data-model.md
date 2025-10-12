@@ -134,16 +134,14 @@ Represents a HackerNews user profile.
 |-------|------|----------|-------------|------------|
 | `username` | `string` | Yes | Unique username | Non-empty, alphanumeric + underscore |
 | `karma` | `number` | Yes | User's karma score | Non-negative integer |
-| `about` | `string \| null` | No | User bio/about text | Max 5000 chars |
-| `created` | `number` | Yes | Account creation timestamp | Positive integer (Unix timestamp) |
+| `about` | `string \| null` | No | User bio/about text (optional) | Max 5000 chars |
 
 **Validation Rules**:
 ```typescript
 const HNUserSchema = z.object({
   username: z.string().min(1).regex(/^[a-zA-Z0-9_]+$/),
   karma: z.number().int().nonnegative(),
-  about: z.string().max(5000).nullable(),
-  created: z.number().int().positive()
+  about: z.string().max(5000).nullable().optional()
 });
 ```
 
@@ -208,17 +206,21 @@ Represents the response from fetching a single item with nested children.
 
 | Field | Type | Required | Description | Validation |
 |-------|------|----------|-------------|------------|
-| `id` | `string` | Yes | Item ID | Non-empty string |
+| `id` | `string` | Yes | Item ID (converted from number by client) | Non-empty string |
 | `created_at` | `string` | Yes | ISO 8601 timestamp | Valid ISO date |
 | `created_at_i` | `number` | Yes | Unix timestamp | Positive integer |
 | `type` | `string` | Yes | Item type (story, comment, poll) | One of: story, comment, poll, pollopt |
 | `author` | `string` | Yes | Creator username | Non-empty string |
-| `title` | `string \| null` | No | Item title | Max 200 chars |
-| `url` | `string \| null` | No | URL (for stories) | Valid URL or null |
-| `text` | `string \| null` | No | Text content | No max length |
-| `points` | `number \| null` | No | Upvote count | Non-negative integer or null |
-| `parent_id` | `number \| null` | No | Parent item ID | Positive integer or null |
+| `title` | `string \| null` | No | Item title (for stories, null for comments) | Max 200 chars |
+| `url` | `string \| null` | No | URL (for link stories, null otherwise) | Valid URL or null |
+| `text` | `string \| null` | No | Text content (for comments/text posts) | No max length |
+| `points` | `number \| null` | No | Upvote count (null for some types) | Non-negative integer or null |
+| `parent_id` | `number \| null` | No | Parent item ID (null for top-level) | Positive integer or null |
+| `story_id` | `number` | Yes | Story ID (same as id for stories) | Positive integer |
+| `options` | `number[]` | Yes | Options array (for polls, empty otherwise) | Array of integers |
 | `children` | `ItemResult[]` | No | Nested children (full tree) | Array of ItemResult |
+
+**Note**: The HackerNews API returns `id` as a number, but the client converts it to string for consistency with the search API's `objectID` field.
 
 **Validation Rules**:
 ```typescript
@@ -233,6 +235,8 @@ const ItemResultSchema = z.object({
   text: z.string().nullable(),
   points: z.number().int().nonnegative().nullable(),
   parent_id: z.number().int().positive().nullable(),
+  story_id: z.number().int().positive(),
+  options: z.array(z.number().int()),
   children: z.array(z.lazy(() => ItemResultSchema)).default([])
 });
 ```
