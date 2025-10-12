@@ -435,51 +435,46 @@ When API response doesn't match expected schema:
 
 ## Entity Relationships Diagram
 
-```
-┌─────────────────┐
-│     HNUser      │
-│                 │
-│  - username     │
-│  - karma        │
-│  - about        │
-│  - created      │
-└────────┬────────┘
-         │ authors
-         │
-         ▼
-┌─────────────────┐
-│     HNItem      │◄───┐
-│   (Base Type)   │    │
-│                 │    │
-│  - objectID     │    │ parent_id
-│  - author       │    │ (self-reference)
-│  - created_at   │    │
-│  - title        │    │
-│  - url          │    │
-│  - text         │    │
-│  - points       │    │
-│  - parent_id    │────┘
-│  - story_id     │
-│  - children[]   │
-└────┬───────┬────┘
-     │       │
-     │       └─────────────┐
-     │                     │
-     ▼                     ▼
-┌─────────────┐      ┌─────────────┐
-│  HNStory    │      │  HNComment  │
-│             │      │             │
-│ + title ✓   │      │ + text ✓    │
-│ + points ✓  │      │ + parent_id │
-│ + url?      │      │ + story_id  │
-└─────────────┘      └─────────────┘
+```mermaid
+classDiagram
+  class HNUser {
+    +username
+    +karma
+    +about
+    +created
+  }
+  class HNItem {
+    +objectID
+    +author
+    +created_at
+    +title
+    +url?
+    +text?
+    +points?
+    +parent_id?
+    +story_id?
+    +children[]
+  }
+  class HNStory {
+    +title*
+    +points*
+    +url?
+  }
+  class HNComment {
+    +text*
+    +parent_id*
+    +story_id*
+  }
+  HNUser --> HNItem : authors
+  HNItem --> HNItem : parent_id (self)
+  HNItem <|-- HNStory
+  HNItem <|-- HNComment
 ```
 
 **Legend**:
-- `─┐`: One-to-Many relationship
-- `◄`: References/Points to
-- `✓`: Required field for this type
+- `*`: Required field for derived type
 - `?`: Optional field
+- `children[]`: Array of child items
 
 ---
 

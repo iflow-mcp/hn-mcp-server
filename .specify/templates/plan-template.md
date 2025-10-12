@@ -37,11 +37,13 @@ This feature MUST comply with all principles defined in `.specify/memory/constit
 - [ ] TypeScript strict mode enabled
 - [ ] No unjustified `any` types
 - [ ] Biome configured for linting and formatting
+- [ ] Lint and format rules followed and run after each task
 - [ ] Maximum function complexity ≤ 10
 - [ ] All error conditions explicitly handled
 
 ### Testing Standards (Principle II) - NON-NEGOTIABLE
-- [ ] Test-first development plan documented
+- [ ] Test-Driven Development plan documented - NO CODE WITHOUT TESTS FIRST
+- [ ] Red-Green-Refactor cycle strictly enforced for ALL development
 - [ ] Unit test coverage plan: target ≥80%
 - [ ] Integration tests identified for all external interactions
 - [ ] Contract tests defined for all public interfaces
@@ -54,12 +56,13 @@ This feature MUST comply with all principles defined in `.specify/memory/constit
 - [ ] Accessibility requirements specified (WCAG 2.1 AA)
 - [ ] Progressive enhancement strategy defined
 
-### Documentation-First (Principle IV)
+### Documentation-First Development (Principle IV)
 - [ ] Context7 MCP usage planned for all external dependencies
 - [ ] Architecture decisions documented in ADR format
 - [ ] API documentation approach defined (OpenAPI/Swagger)
 - [ ] User documentation scope identified
 - [ ] Complex logic documentation requirements noted
+- [ ] All diagrams specified in Mermaid syntax
 
 ### Dependency Hygiene (Principle V)
 - [ ] All dependencies use latest stable versions
@@ -74,6 +77,12 @@ This feature MUST comply with all principles defined in `.specify/memory/constit
 - [ ] Custom implementations justified in writing
 - [ ] Code reuse opportunities identified
 - [ ] Attribution documented for reused code
+
+### Diagram Standards (Principle VII)
+- [ ] All diagrams use Mermaid syntax (no ASCII art)
+- [ ] Diagram accessibility requirements met
+- [ ] Consistent diagram styling defined
+- [ ] Diagrams stored as text in Markdown files
 
 **Violations requiring justification:** [List any principles that cannot be followed with detailed rationale]
 

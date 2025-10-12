@@ -260,13 +260,14 @@ Retrieve detailed information about a specific HackerNews item by ID, including 
 
 Comments are nested recursively:
 
-```
-Story (id: 123)
-├── Comment A (id: 124, parent_id: 123)
-│   ├── Reply A1 (id: 125, parent_id: 124)
-│   └── Reply A2 (id: 126, parent_id: 124)
-└── Comment B (id: 127, parent_id: 123)
-    └── Reply B1 (id: 128, parent_id: 127)
+```mermaid
+flowchart TB
+  story[Story (id: 123)]
+  story --> commentA[Comment A\n(id: 124, parent_id: 123)]
+  commentA --> replyA1[Reply A1\n(id: 125, parent_id: 124)]
+  commentA --> replyA2[Reply A2\n(id: 126, parent_id: 124)]
+  story --> commentB[Comment B\n(id: 127, parent_id: 123)]
+  commentB --> replyB1[Reply B1\n(id: 128, parent_id: 127)]
 ```
 
 ---

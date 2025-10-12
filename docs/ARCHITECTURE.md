@@ -8,48 +8,18 @@ The HackerNews MCP Server is a Model Context Protocol (MCP) server that provides
 
 ### High-Level Architecture
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    MCP Client (Claude Desktop, etc.)         │
-└────────────────────────────┬────────────────────────────────┘
-                             │ stdio transport
-                             │ (JSON-RPC over stdin/stdout)
-┌────────────────────────────▼────────────────────────────────┐
-│                   HackerNews MCP Server                      │
-│                                                               │
-│  ┌───────────────────────────────────────────────────────┐  │
-│  │              MCP Protocol Layer                       │  │
-│  │  - Server instance initialization                     │  │
-│  │  - Tool registration                                  │  │
-│  │  - Request/response handling                          │  │
-│  └───────────────────┬───────────────────────────────────┘  │
-│                      │                                       │
-│  ┌───────────────────▼───────────────────────────────────┐  │
-│  │              Tool Layer                               │  │
-│  │  - search-posts      - get-item                       │  │
-│  │  - get-front-page    - get-user                       │  │
-│  │  - get-latest-posts                                   │  │
-│  └───────────────────┬───────────────────────────────────┘  │
-│                      │                                       │
-│  ┌───────────────────▼───────────────────────────────────┐  │
-│  │              Service Layer                            │  │
-│  │  - HNAPIClient (HTTP client wrapper)                  │  │
-│  │  - Request timeout handling                           │  │
-│  │  - Response transformation                            │  │
-│  └───────────────────┬───────────────────────────────────┘  │
-│                      │                                       │
-│  ┌───────────────────▼───────────────────────────────────┐  │
-│  │              Utilities                                │  │
-│  │  - Input validation (Zod schemas)                     │  │
-│  │  - Error handling and mapping                         │  │
-│  └───────────────────────────────────────────────────────┘  │
-└────────────────────────────┬────────────────────────────────┘
-                             │ HTTPS
-                             │
-┌────────────────────────────▼────────────────────────────────┐
-│               HackerNews Algolia API                         │
-│            https://hn.algolia.com/api/v1                     │
-└──────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+   client[MCP Client\nClaude Desktop, etc.]
+   client -->|stdio transport\n(JSON-RPC)| server
+   subgraph server [HackerNews MCP Server]
+      protocol[Protocol Layer\n- Server initialization\n- Tool registration\n- Request handling]
+      tools[Tool Layer\n- search-posts\n- get-front-page\n- get-latest-posts\n- get-item\n- get-user]
+      services[Service Layer\n- HNAPIClient wrapper\n- Timeout handling\n- Response transform]
+      utils[Utilities\n- Zod validation\n- Error mapping]
+      protocol --> tools --> services --> utils
+   end
+   server -->|HTTPS| api[HackerNews Algolia API\nhttps://hn.algolia.com/api/v1]
 ```
 
 ## Component Details
@@ -256,46 +226,30 @@ createErrorResult(error: ErrorResponse): CallToolResult
 
 ### Search Request Example
 
-```
-1. MCP Client sends CallToolRequest
-   ↓
-2. Server receives JSON-RPC message on stdin
-   ↓
-3. CallToolRequestSchema handler invoked
-   ↓
-4. Request routed to searchPostsTool(args)
-   ↓
-5. Input validated with SearchPostsInputSchema
-   ↓
-6. HNAPIClient.search() called
-   ↓
-7. HTTP GET to https://hn.algolia.com/api/v1/search
-   ↓
-8. Response parsed and validated
-   ↓
-9. createSuccessResult() wraps data
-   ↓
-10. CallToolResult sent back to client via stdout
+```mermaid
+flowchart TD
+  A[MCP client sends CallToolRequest] --> B[Server reads JSON-RPC on stdin]
+  B --> C[CallToolRequestSchema handler executes]
+  C --> D[Route to searchPostsTool(args)]
+  D --> E[Validate with SearchPostsInputSchema]
+  E --> F[Invoke HNAPIClient.search()]
+  F --> G[HTTP GET https://hn.algolia.com/api/v1/search]
+  G --> H[Parse and validate response]
+  H --> I[Wrap with createSuccessResult()]
+  I --> J[Send CallToolResult on stdout]
 ```
 
 ### Error Flow
 
-```
-1. Error occurs in any layer
-   ↓
-2. Caught by try-catch in tool handler
-   ↓
-3. Error type determined (Zod, HTTP, Network, etc.)
-   ↓
-4. handleAPIError() or handleValidationError() called
-   ↓
-5. ErrorResponse created with type, message, details
-   ↓
-6. createErrorResult() wraps in CallToolResult
-   ↓
-7. isError: true flag set
-   ↓
-8. Error response sent to client
+```mermaid
+flowchart TD
+  E1[Error occurs] --> E2[tool handler catch block]
+  E2 --> E3[Determine error type]
+  E3 --> E4[Call handleAPIError() or handleValidationError()]
+  E4 --> E5[Create structured ErrorResponse]
+  E5 --> E6[Wrap with createErrorResult()]
+  E6 --> E7[Mark isError: true]
+  E7 --> E8[Return response to client]
 ```
 
 ---

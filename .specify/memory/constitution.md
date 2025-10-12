@@ -2,32 +2,31 @@
 ================================================================================
 SYNC IMPACT REPORT
 ================================================================================
-Version Change: 1.0.0 → 1.1.0
+Version Change: 1.1.0 → 1.2.0
 
 Modified Principles:
-- UPDATED: I. Code Quality Standards - Changed tooling from Prettier/ESLint to Biome
-- NEW: VI. Prefer Existing Solutions - Added principle favoring reusable code over custom implementations
+- UPDATED: II. Testing Standards → II. Test-Driven Development - Strengthened TDD requirements and made it the ONLY permitted methodology
+- UPDATED: IV. Documentation-First Development - Added Mermaid diagram requirements
+- NEW: VII. Diagram Standards - Added principle requiring Mermaid charts instead of plain text
 
-Previous Version (1.0.0):
+Previous Version (1.1.0):
 - NEW: I. Code Quality Standards
 - NEW: II. Testing Standards (NON-NEGOTIABLE)
 - NEW: III. User Experience Consistency
 - NEW: IV. Documentation-First Development
 - NEW: V. Dependency Hygiene
+- NEW: VI. Prefer Existing Solutions
 
 Added Sections:
-- Core Principles (6 principles defined)
-- Development Standards
-- Quality Gates
-- Governance
+- Core Principles (7 principles defined)
 
 Templates Requiring Updates:
-✅ plan-template.md - Updated Constitution Check section to reference Biome and reusability
-✅ spec-template.md - Verified alignment with UX consistency requirements
-✅ tasks-template.md - Verified test-first task ordering requirements
+✅ plan-template.md - Updated Constitution Check section to reflect new principle numbers and strengthened TDD requirements
+✅ data-model.md - Convert ASCII entity relationships diagram to Mermaid format
+✅ ARCHITECTURE.md - Convert ASCII flow diagrams to Mermaid format
 
 Follow-up TODOs:
-- None
+- Convert any remaining ASCII diagrams in ARCHITECTURE.md to Mermaid format
 ================================================================================
 -->
 
@@ -47,20 +46,22 @@ All code MUST maintain high quality standards that ensure maintainability, reada
 
 **Rationale**: High-quality code reduces bugs, accelerates onboarding, and enables sustainable long-term development. Type safety catches errors at compile time rather than runtime. Biome provides fast, consistent linting and formatting with zero configuration conflicts.
 
-### II. Testing Standards (NON-NEGOTIABLE)
+### II. Test-Driven Development (NON-NEGOTIABLE)
 
-Testing is mandatory and MUST follow these requirements:
+Test-Driven Development is the ONLY permitted development methodology:
 
-- **Test-First Development**: Tests MUST be written before implementation code. Red-Green-Refactor cycle is strictly enforced.
-- **Coverage Requirements**: Minimum 80% code coverage for all new features. Critical paths MUST achieve 100% coverage.
+- **TDD Mandatory**: ALL code MUST be developed using Test-Driven Development. No code may be written without corresponding failing tests first.
+- **Red-Green-Refactor Cycle**: Strictly enforced for ALL development work. Tests MUST fail before implementation, pass after implementation, then code MUST be refactored while maintaining test coverage.
+- **Test Coverage Requirements**: Minimum 80% code coverage for all new features. Critical paths MUST achieve 100% coverage. Coverage MUST be maintained or improved with every change.
 - **Test Types Required**:
   - **Unit Tests**: All functions and modules MUST have unit tests
   - **Integration Tests**: All API endpoints and external service interactions MUST have integration tests
   - **Contract Tests**: All public interfaces MUST have contract tests to prevent breaking changes
-- **Test Quality**: Tests MUST be independent, repeatable, and fast. No flaky tests permitted in main branch.
-- **Continuous Testing**: All tests MUST pass before code can be merged. CI/CD pipeline MUST run all tests on every commit.
+- **Test Quality**: Tests MUST be independent, repeatable, and fast. No flaky tests permitted in main branch. Tests MUST serve as living documentation.
+- **Continuous Testing**: All tests MUST pass before code can be merged. CI/CD pipeline MUST run all tests on every commit. No exceptions permitted.
+- **Test-First Planning**: Development tasks MUST include test planning before implementation begins. Test scenarios MUST be defined before coding starts.
 
-**Rationale**: Test-first development reduces defects, improves design, and provides living documentation. Comprehensive testing enables confident refactoring and rapid feature development.
+**Rationale**: TDD is the only proven methodology that guarantees quality, prevents regressions, and enables confident refactoring. Without TDD, code quality cannot be assured and technical debt accumulates rapidly.
 
 ### III. User Experience Consistency
 
@@ -83,8 +84,9 @@ Documentation is not optional and MUST be maintained throughout development:
 - **API Documentation**: All public APIs MUST have OpenAPI/Swagger documentation that is automatically generated and kept in sync with implementation.
 - **User Documentation**: All user-facing features MUST have corresponding user documentation completed before feature is considered done.
 - **Code Comments**: Complex logic MUST include explanatory comments. Comments MUST explain "why" not "what".
+- **Diagram Standards**: All diagrams and flowcharts should use Mermaid syntax in Markdown where applicable. Plain text ASCII diagrams are discouraged except for folder/file structure.
 
-**Rationale**: Documentation enables effective collaboration, reduces onboarding time, and serves as a contract for API consumers. Context7 MCP ensures we always work with accurate, up-to-date documentation.
+**Rationale**: Documentation enables effective collaboration, reduces onboarding time, and serves as a contract for API consumers. Context7 MCP ensures we always work with accurate, up-to-date documentation. Mermaid provides standardized, accessible, and maintainable diagrams.
 
 ### V. Dependency Hygiene
 
@@ -110,6 +112,18 @@ Code reuse and leveraging existing solutions MUST take precedence over custom im
 - **Prefer Battle-Tested**: Well-maintained packages with active communities are preferred over writing from scratch.
 
 **Rationale**: Existing solutions are typically better tested, maintained, and documented than custom code. This reduces bugs, maintenance burden, and development time while increasing reliability. Context7 MCP ensures we find the most current and recommended approaches.
+
+### VII. Diagram Standards
+
+All diagrams and visual representations MUST follow standardized formats:
+
+- **Mermaid Required**: All flowcharts, diagrams, and graphs MUST be created using Mermaid syntax in Markdown. Plain text ASCII diagrams are prohibited.
+- **Accessibility**: Mermaid diagrams MUST include proper labels and descriptions for screen readers and accessibility tools.
+- **Consistency**: Diagram styling and notation MUST be consistent across all documentation.
+- **Version Control**: Diagrams MUST be stored as text in Markdown files, not as binary images.
+- **Maintenance**: Diagrams MUST be updated whenever the represented systems or processes change.
+
+**Rationale**: Mermaid provides standardized, accessible, and maintainable diagrams that render consistently across platforms. Text-based diagrams enable proper version control and collaboration compared to binary images.
 
 ## Development Standards
 
@@ -204,4 +218,4 @@ Amendments to this constitution require:
 - Metrics on development velocity, quality, and team satisfaction MUST inform amendments
 - Team feedback MUST be solicited regularly and incorporated into amendments
 
-**Version**: 1.1.0 | **Ratified**: 2025-10-12 | **Last Amended**: 2025-10-12
+**Version**: 1.2.0 | **Ratified**: 2025-10-12 | **Last Amended**: 2025-10-12
