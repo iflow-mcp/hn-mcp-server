@@ -31,7 +31,51 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+This feature MUST comply with all principles defined in `.specify/memory/constitution.md`:
+
+### Code Quality Standards (Principle I)
+- [ ] TypeScript strict mode enabled
+- [ ] No unjustified `any` types
+- [ ] Biome configured for linting and formatting
+- [ ] Maximum function complexity ≤ 10
+- [ ] All error conditions explicitly handled
+
+### Testing Standards (Principle II) - NON-NEGOTIABLE
+- [ ] Test-first development plan documented
+- [ ] Unit test coverage plan: target ≥80%
+- [ ] Integration tests identified for all external interactions
+- [ ] Contract tests defined for all public interfaces
+- [ ] CI/CD test automation configured
+
+### User Experience Consistency (Principle III)
+- [ ] Response time targets defined (≤200ms sync, ≤2s complex)
+- [ ] Loading states specified for operations >200ms
+- [ ] Error messages are user-friendly and consistent
+- [ ] Accessibility requirements specified (WCAG 2.1 AA)
+- [ ] Progressive enhancement strategy defined
+
+### Documentation-First (Principle IV)
+- [ ] Context7 MCP usage planned for all external dependencies
+- [ ] Architecture decisions documented in ADR format
+- [ ] API documentation approach defined (OpenAPI/Swagger)
+- [ ] User documentation scope identified
+- [ ] Complex logic documentation requirements noted
+
+### Dependency Hygiene (Principle V)
+- [ ] All dependencies use latest stable versions
+- [ ] Security audit process defined
+- [ ] New dependencies justified
+- [ ] License compatibility verified
+- [ ] Update schedule established
+
+### Prefer Existing Solutions (Principle VI)
+- [ ] Existing packages/libraries evaluated before custom code
+- [ ] Context7 MCP used to find official examples and patterns
+- [ ] Custom implementations justified in writing
+- [ ] Code reuse opportunities identified
+- [ ] Attribution documented for reused code
+
+**Violations requiring justification:** [List any principles that cannot be followed with detailed rationale]
 
 ## Project Structure
 
