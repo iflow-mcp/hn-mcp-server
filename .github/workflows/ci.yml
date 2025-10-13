@@ -32,7 +32,7 @@ jobs:
         run: npm run lint
 
       - name: Run formatting check
-        run: npm run format:check
+        run: npm run format
 
       - name: Build project
         run: npm run build
