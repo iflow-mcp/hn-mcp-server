@@ -1,0 +1,10 @@
+{
+    "servers": {
+        "hn-mcp-server": {
+            "command": "node",
+            "args": [
+                "dist/index.js"
+            ]
+        }
+    }
+}
