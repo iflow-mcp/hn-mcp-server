@@ -1,6 +1,6 @@
 {
 	"name": "hn-mcp-server",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "Model Context Protocol server for HackerNews API access",
 	"type": "module",
 	"main": "dist/index.js",
@@ -14,13 +14,13 @@
 		"test:watch": "vitest",
 		"test:coverage": "vitest run --coverage",
 		"test:ui": "vitest run --ui",
-		"lint": "biome check .",
-		"lint:fix": "biome check --write .",
-		"format": "biome format --write .",
-		"format:check": "biome format .",
+		"lint": "biome lint .",
+		"lint:fix": "biome lint --fix .",
+		"format": "biome format .",
+		"format:fix": "biome format --write .",
 		"clean": "rm -rf dist coverage",
 		"dev": "tsc --watch",
-		"prepublishOnly": "npm run clean && npm run build && npm test"
+		"prepublishOnly": "npm run clean && npm run build && npm test && npm run lint && npm run format"
 	},
 	"keywords": ["mcp", "model-context-protocol", "hackernews", "hn", "api", "llm", "ai"],
 	"author": "",
@@ -33,11 +33,7 @@
 		"url": "https://github.com/wei/hn-mcp-server/issues"
 	},
 	"homepage": "https://github.com/wei/hn-mcp-server#readme",
-	"files": [
-		"dist",
-		"README.md",
-		"LICENSE"
-	],
+	"files": ["dist", "README.md", "LICENSE"],
 	"engines": {
 		"node": ">=18.0.0"
 	},
