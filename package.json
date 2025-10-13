@@ -1,6 +1,7 @@
 {
 	"name": "hn-mcp-server",
 	"version": "1.0.2",
+	"mcpName": "io.github.wei/hn-mcp-server",
 	"description": "Model Context Protocol server for HackerNews API access",
 	"type": "module",
 	"main": "dist/index.js",
@@ -20,7 +21,8 @@
 		"format:fix": "biome format --write .",
 		"clean": "rm -rf dist coverage",
 		"dev": "tsc --watch",
-		"prepublishOnly": "npm run clean && npm run build && npm test && npm run lint && npm run format"
+		"prepublishOnly": "npm run clean && npm run build && npm test && npm run lint && npm run format",
+		"publish:mcp": "mcp-publisher publish"
 	},
 	"keywords": ["mcp", "model-context-protocol", "hackernews", "hn", "api", "llm", "ai"],
 	"author": "",
