@@ -1,6 +1,6 @@
 {
 	"name": "hn-mcp-server",
-	"version": "1.0.2",
+	"version": "1.0.3",
 	"mcpName": "io.github.wei/hn-mcp-server",
 	"description": "Model Context Protocol server for HackerNews API access",
 	"type": "module",
