@@ -9,6 +9,7 @@
  * @see https://modelcontextprotocol.io
  */
 
+import { createRequire } from "node:module";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
@@ -18,12 +19,15 @@ import { getLatestPostsHandler, getLatestPostsTool } from "./tools/get-latest-po
 import { getUserHandler, getUserTool } from "./tools/get-user.js";
 import { searchPostsTool, searchPostsToolMetadata } from "./tools/search-posts.js";
 
+const require = createRequire(import.meta.url);
+const packageJson = require("../package.json");
+
 /**
  * Server configuration
  */
 const SERVER_CONFIG = {
-	name: "hackernews-mcp-server",
-	version: "1.0.0",
+	name: packageJson.name,
+	version: packageJson.version,
 } as const;
 
 /**

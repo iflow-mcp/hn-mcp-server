@@ -3,12 +3,12 @@
 	"name": "io.github.wei/hn-mcp-server",
 	"title": "HackerNews MCP Server",
 	"description": "Model Context Protocol server for HackerNews API access.",
-	"version": "1.0.3",
+	"version": "1.1.0",
 	"packages": [
 		{
 			"registryType": "npm",
 			"identifier": "hn-mcp-server",
-			"version": "1.0.3",
+			"version": "1.1.0",
 			"transport": {
 				"type": "stdio"
 			}
