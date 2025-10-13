@@ -17,57 +17,8 @@ Connect your AI assistant to HackerNews! This [Model Context Protocol](https://m
 
 ## 🚀 Quick Start
 
-### VS Code (GitHub Copilot)
-
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=ffffff)](https://insiders.vscode.dev/redirect/mcp/install?name=hn-mcp-server&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%20hn-mcp-server%22%5D%7D)
-
-<details>
-<summary>Manual Setup</summary>
-
-Add to your VS Code `settings.json`:
-
-1. Open Command Palette (`Cmd+Shift+P` or `Ctrl+Shift+P`)
-2. Type "Preferences: Open User Settings (JSON)"
-3. Add the MCP configuration:
-
-```json
-{
-  "github.copilot.chat.mcp.enabled": true,
-  "github.copilot.chat.mcp.servers": {
-    "hackernews": {
-      "command": "npx",
-      "args": ["-y", "hn-mcp-server"]
-    }
-  }
-}
-```
-
-</details>
-
-### Cursor
-
 [![Install MCP Server](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en-US/install-mcp?name=hn-mcp-server&config=eyJjb21tYW5kIjoibnB4IC15IGhuLW1jcC1zZXJ2ZXIifQ%3D%3D)
-
-<details>
-<summary>Manual Setup</summary>
-
-Add to your Cursor configuration:
-
-**macOS/Linux**: `~/.cursor/mcp.json`  
-**Windows**: `%APPDATA%\Cursor\mcp.json`
-
-```json
-{
-  "mcpServers": {
-    "hackernews": {
-      "command": "npx",
-      "args": ["-y", "hn-mcp-server"]
-    }
-  }
-}
-```
-
-</details>
 
 ### Other Clients
 
