@@ -1,0 +1,26 @@
+# Source files
+src/
+tests/
+specs/
+docs/
+
+# Config files
+tsconfig.json
+vitest.config.ts
+biome.json
+
+# Build artifacts
+coverage/
+*.log
+*.tgz
+
+# Development files
+.git/
+.github/
+.vscode/
+*.test.ts
+*.test.js
+
+# Environment files
+.env
+.env.*

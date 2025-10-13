@@ -25,6 +25,19 @@
 	"keywords": ["mcp", "model-context-protocol", "hackernews", "hn", "api", "llm", "ai"],
 	"author": "",
 	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/wei/hn-mcp-server.git"
+	},
+	"bugs": {
+		"url": "https://github.com/wei/hn-mcp-server/issues"
+	},
+	"homepage": "https://github.com/wei/hn-mcp-server#readme",
+	"files": [
+		"dist",
+		"README.md",
+		"LICENSE"
+	],
 	"engines": {
 		"node": ">=18.0.0"
 	},
